@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "AA/+Kj1ab6M=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\MSI-Ultra\\Desktop\\lab4\\Wrapper\\Wrapper.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\MSI-Ultra\\.nuget\\packages\\stylecop.analyzers\\1.1.118\\stylecop.analyzers.1.1.118.nupkg.sha512"
+  ],
+  "logs": []
+}
