@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <PlatformTarget>x64</PlatformTarget>
+        <TargetFramework>net8.0-windows</TargetFramework>
+        <RootNamespace>Wrapper</RootNamespace>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(ProgramW6432)' != ''">
+        <AsconFolder>$(ProgramW6432)\ASCON</AsconFolder>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(AsconFolder)' == ''">
+        <AsconFolder>$(ProgramFiles)\ASCON</AsconFolder>
+    </PropertyGroup>
+
+    <ItemGroup Condition="'$(KompasApi5Path)' != ''">
+        <_KompasApi Include="$(KompasApi5Path)"
+            Condition="Exists('$(KompasApi5Path)')" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(KompasApi5Path)' == ''">
+        <_KompasApi Include="../KompasSdk/Kompas6API5.dll"
+            Condition="Exists('../KompasSdk/Kompas6API5.dll')" />
+        <_KompasApi Include="../KompasSdk/Interop.Kompas6API5.dll"
+            Condition="Exists('../KompasSdk/Interop.Kompas6API5.dll')" />
+    </ItemGroup>
+    <ItemGroup Condition="'@(_KompasApi)' == ''
+        and '$(KompasApi5Path)' == '' and Exists('$(AsconFolder)')">
+        <_KompasApi
+            Include="$(AsconFolder)/*25*Study*/SDK/**/Kompas6API5.dll" />
+    </ItemGroup>
+    <ItemGroup Condition="'@(_KompasApi)' == ''
+        and '$(KompasApi5Path)' == '' and Exists('$(AsconFolder)')">
+        <_KompasApi
+            Include="$(AsconFolder)/*25*/SDK/**/Kompas6API5.dll" />
+    </ItemGroup>
+    <ItemGroup Condition="'@(_KompasApi)' == ''
+        and '$(KompasApi5Path)' == '' and Exists('$(AsconFolder)')">
+        <_KompasApi
+            Include="$(AsconFolder)/*25*/SDK/**/Interop.Kompas6API5.dll" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../Core/Core.csproj" />
+        <Reference Include="@(_KompasApi->'%(FullPath)')">
+            <Private>true</Private>
+            <EmbedInteropTypes>false</EmbedInteropTypes>
+        </Reference>
+    </ItemGroup>
+
+    <ItemGroup Condition="'@(_KompasApi)' == ''
+        and '$(KompasApi5Path)' == '' and '$(MSBuildRuntimeType)' == 'Full'
+        and '$(OS)' == 'Windows_NT'">
+        <COMReference Include="Kompas6API5">
+            <Guid>{0422828C-F174-495E-AC5D-D31014DBBE87}</Guid>
+            <VersionMajor>1</VersionMajor>
+            <VersionMinor>0</VersionMinor>
+            <Lcid>0</Lcid>
+            <WrapperTool>tlbimp</WrapperTool>
+            <Private>true</Private>
+            <EmbedInteropTypes>false</EmbedInteropTypes>
+        </COMReference>
+    </ItemGroup>
+    <Target Name="CheckKompasApi" BeforeTargets="ResolveAssemblyReferences">
+        <Error Condition="'@(_KompasApi->Count())' != '1'
+            and '@(COMReference)' == ''"
+            Text="Укажите одну DLL API 5 в KompasApi5Path или KompasSdk." />
+    </Target>
+</Project>
