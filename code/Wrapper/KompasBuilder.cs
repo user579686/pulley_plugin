@@ -15,6 +15,7 @@ namespace Wrapper
             ArgumentNullException.ThrowIfNull(parameters);
             if (!OperatingSystem.IsWindows())
             {
+                //TODO: RSDN
                 throw new PlatformNotSupportedException("Для построения нужна Windows с КОМПАС-3D v25.");
             }
 

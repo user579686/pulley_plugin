@@ -1,5 +1,6 @@
 namespace Core
 {
+    //TODO: XML-comments
     public interface IKompasWrapper
     {
         void CreateDocument();

@@ -2,6 +2,7 @@ namespace Core
 {
     using System;
 
+    //TODO: XML-comments
     public sealed class Builder
     {
         private readonly PulleyParameters _parameters;

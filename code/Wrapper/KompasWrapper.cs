@@ -7,6 +7,7 @@ namespace Wrapper
     using Core;
     using Kompas6API5;
 
+    //TODO: XML-comments
     [SupportedOSPlatform("windows")]
     internal sealed class KompasWrapper : IKompasWrapper
     {

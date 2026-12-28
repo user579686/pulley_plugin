@@ -1,5 +1,6 @@
 namespace Core
 {
+    //TODO: XML-comments
     public sealed class ValidationError
     {
         public ValidationError(string source, string message)

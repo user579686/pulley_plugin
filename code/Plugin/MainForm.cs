@@ -8,6 +8,7 @@ namespace Plugin
 
     using Core;
 
+    //TODO: XML-comments
     public sealed class MainForm : Form
     {
         private readonly IPulleyBuilder _builder;
@@ -60,6 +61,7 @@ namespace Plugin
 
         private void AddRow(string caption, NumericUpDown input, ref int y, string hint)
         {
+            //TODO: RSDN
             Controls.Add(new Label { Text = caption, AutoSize = true, Location = new Point(15, y + 4) });
 
             input.Location = new Point(250, y);
@@ -98,6 +100,7 @@ namespace Plugin
         private void UpdateValidation()
         {
             var errors = CreateParametersFromControls().Validate();
+            //TODO: RSDN
             _errorLabel.Text = string.Join(Environment.NewLine, errors.Select(error => error.Message));
         }
 
@@ -112,6 +115,7 @@ namespace Plugin
             var errors = parameters.Validate();
             if (errors.Count > 0)
             {
+                //TODO: RSDN
                 ShowError(string.Join(Environment.NewLine, errors.Select(error => error.Message)));
                 return;
             }

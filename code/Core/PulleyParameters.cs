@@ -2,6 +2,7 @@ namespace Core
 {
     using System.Collections.Generic;
 
+    //TODO: XML-comments
     public sealed class PulleyParameters
     {
         public const double MinMaterialThickness = 5;
@@ -44,6 +45,7 @@ namespace Core
         {
             var errors = new List<ValidationError>();
 
+            //TODO: RSDN
             CheckRange(errors, nameof(OuterDiameter), "Внешний диаметр D", OuterDiameter, 80, 300);
             CheckRange(errors, nameof(HoleDiameter), "Диаметр отверстия d", HoleDiameter, 10, 70);
             CheckRange(errors, nameof(Thickness), "Толщина H", Thickness, 20, 60);
@@ -52,6 +54,7 @@ namespace Core
 
             if (!(OuterDiameter >= HoleDiameter + 20))
             {
+
                 errors.Add(new ValidationError(nameof(OuterDiameter), "D должен быть не менее d + 20 мм"));
             }
 
